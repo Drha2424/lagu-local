@@ -5,32 +5,39 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lagu Lokal</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f7f5ef">
+<meta name="theme-color" content="#f3f0e8">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f7f5ef;--sf:#ffffff;--tx:#1b2433;--mu:#6b7488;--ln:#e3dfd2;--ac:#2563eb;--ac2:#1d4ed8}
+:root{--bg:#f3f0e8;--sf:#fffdf8;--tx:#1c2533;--mu:#556070;--ln:#e0dbcf;--ac:#3a62b5;--ac2:#2d4e94;--soft:#ebe6da;--pin:#8a6424}
 *{box-sizing:border-box;margin:0}
-html,body{background:var(--bg);color:var(--tx);font:16px/1.4 "Trebuchet MS",system-ui,sans-serif}
-body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+html,body{background:var(--bg);color:var(--tx);font:16px/1.55 "Trebuchet MS",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(156px + env(safe-area-inset-bottom))}
+body.notes-open{overflow:hidden}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top);border-bottom:1px solid var(--ln)}
-header .in{max-width:820px;margin:auto;padding:10px 16px}
-h1{font-size:1.4rem;margin-bottom:8px}
+header .in{max-width:820px;margin:auto;padding:12px 16px 10px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+h1{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;margin:0}
 .tabs{display:flex;justify-content:space-between;align-items:center;gap:8px}
 nav{display:flex;gap:8px}
-main{max-width:820px;margin:auto;padding:8px 16px 16px}
-h2{font-size:1.05rem;margin:12px 0 6px}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:#ebe7da;padding:10px 14px;border-radius:10px}
-button:hover{background:#e0dbcb}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:820px;margin:auto;padding:12px 16px 16px}
+h2{font-size:1.02rem;font-weight:700;letter-spacing:-.01em;margin:14px 0 8px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--soft);padding:10px 14px;border-radius:12px;transition:background .15s ease}
+button:hover{background:#e2dccb}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#bNotes{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:var(--sf);border:1px solid var(--ln);border-radius:999px;font-weight:700}
+#bNotes:hover{background:var(--soft)}
+#bNotes svg{display:block}
 nav button.on{background:var(--ac);color:#fff;font-weight:700}
 .plus{width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;font-size:1.8rem;line-height:1;padding:0}
 .plus:hover,.pri:hover{background:var(--ac2)}
 .pri{background:var(--ac);color:#fff;font-weight:700}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:10px 0 14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin:10px 0 14px;box-shadow:0 1px 2px #1c25330a}
 .bar{display:flex;gap:8px;flex-wrap:wrap}
-input[type=text]{flex:1;min-width:0;background:#fff;border:1px solid var(--ln);padding:10px 12px;border-radius:10px;width:100%}
+input[type=text],textarea{background:#fff;border:1px solid var(--ln);padding:10px 12px;border-radius:12px;width:100%}
+input[type=text]{flex:1;min-width:0}
+textarea{display:block;resize:vertical;min-height:84px;line-height:1.45}
 .row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--ln);background:var(--bg)}
 .swrap{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
 .swrap .row{border-bottom:0}
@@ -41,9 +48,9 @@ input[type=text]{flex:1;min-width:0;background:#fff;border:1px solid var(--ln);p
 .row.cur .t{border-color:var(--ac);color:var(--ac);font-weight:700}
 .row .i{background:none;padding:10px;color:var(--mu)}
 .row .i:hover{color:var(--tx)}
-.empty{color:var(--mu);padding:20px 4px}
+.empty{color:var(--mu);padding:24px 4px;line-height:1.5}
 .pl{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin-bottom:8px;background:var(--sf);border:1px solid var(--ln)}
-#player{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);box-shadow:0 -4px 14px #1b243314;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#player{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--ln);box-shadow:0 -8px 24px #1c253314;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 #player .in{max-width:820px;margin:auto}
 #now{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;margin-bottom:4px}
 .seek{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:.8rem}
@@ -53,21 +60,61 @@ input[type=text]{flex:1;min-width:0;background:#fff;border:1px solid var(--ln);p
 .ctl .main{background:var(--ac);color:#fff;border-radius:50%;width:52px;height:52px;padding:0}
 .ctl .main:hover{background:var(--ac2)}
 .ctl .on{background:var(--ac);color:#fff}
-dialog{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:18px;width:min(92vw,360px)}
+dialog{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:18px;width:min(92vw,360px);margin:auto;max-height:min(92vh,640px);overflow:auto}
 dialog::backdrop{background:#0008}
 dialog button{width:100%;margin-top:8px;text-align:left}
-dialog input{margin-top:10px}
+dialog input,dialog textarea{margin-top:4px}
+dialog label{display:block;margin-top:12px;font-size:.82rem;color:var(--mu)}
+dialog.wide{width:min(92vw,480px)}
 .two{display:flex;gap:8px}
 .two button{flex:1;text-align:center}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom));background:var(--tx);color:#fff;padding:10px 16px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(160px + env(safe-area-inset-bottom));z-index:40;background:var(--tx);color:#fff;padding:10px 16px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
-@media(max-width:480px){header .in,main{padding-left:12px;padding-right:12px}.ctl{gap:6px}}
+.scrim{position:fixed;inset:0;z-index:30;background:#1c253352;opacity:0;pointer-events:none;transition:opacity .28s ease}
+.scrim.open{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;z-index:31;width:min(420px,92vw);display:flex;flex-direction:column;background:var(--bg);color:var(--tx);box-shadow:-16px 0 40px #1c253324;transform:translateX(100%);visibility:hidden;transition:transform .32s cubic-bezier(.22,.7,.2,1),visibility 0s linear .32s;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.panel.open{transform:translateX(0);visibility:visible;transition:transform .32s cubic-bezier(.22,.7,.2,1),visibility 0s}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.panel-head h2{margin:0;font-size:1.15rem}
+#noteCount{color:var(--mu);font-weight:500;font-size:.85rem}
+.panel-close{width:40px;height:40px;padding:0;border-radius:50%;background:var(--sf);border:1px solid var(--ln)}
+.panel-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.note-form{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:4px 0 14px}
+.note-form .pri{align-self:flex-start}
+.note{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin:0 0 8px;overflow:hidden}
+.note.pinned{background:#fffaf0;border-color:#e6d7b0}
+.note-top{display:flex;align-items:stretch}
+.note-title{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;background:none;border-radius:0;padding:12px 6px 12px 12px;font-weight:700}
+.note-title:hover{background:#f7f2e7}
+.note-title .ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{flex:none;width:18px;height:18px;color:var(--mu);transition:transform .2s ease}
+.note.open .chev{transform:rotate(180deg)}
+.pinmark{flex:none;color:var(--pin);display:none}
+.note.pinned .pinmark{display:block}
+.note-acts{display:flex;align-items:center;flex:none;padding-right:4px}
+.note-acts button{width:36px;height:36px;display:grid;place-items:center;padding:0;background:transparent;color:var(--mu);border-radius:10px}
+.note-acts svg{width:18px;height:18px}
+.note-acts button:hover{background:var(--soft);color:var(--tx)}
+.note-acts .on{color:var(--pin)}
+.note-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.note.open .note-fold{grid-template-rows:1fr}
+.note-body{overflow:hidden;min-height:0}
+.note-body p{margin:0;padding:2px 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.note.open .note-body p{padding-top:10px;border-top:1px solid var(--ln)}
+.muted{color:var(--mu)}
+@media(max-width:480px){header .in,main,.panel{padding-left:12px;padding-right:12px}.ctl{gap:6px}.panel{width:100%}}
 </style>
 </head>
 <body>
 <header>
   <div class="in">
-    <h1>Lagu Lokal</h1>
+    <div class="brand">
+      <h1>Lagu Lokal</h1>
+      <button type="button" id="bNotes" aria-expanded="false" aria-controls="notesPanel" title="Catatan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+        Catatan
+      </button>
+    </div>
     <div class="tabs">
       <nav>
         <button id="tLib" class="on">Pustaka</button>
@@ -93,6 +140,21 @@ dialog input{margin-top:10px}
 </div>
 <div id="toast" role="status"></div>
 <dialog id="dlg"></dialog>
+<div id="notesScrim" class="scrim"></div>
+<aside id="notesPanel" class="panel" inert aria-hidden="true" aria-labelledby="notesHeading">
+  <div class="panel-head">
+    <h2 id="notesHeading">Catatan <span id="noteCount"></span></h2>
+    <button type="button" id="notesClose" class="panel-close" aria-label="Tutup catatan">✕</button>
+  </div>
+  <div class="panel-body">
+    <form id="noteForm" class="card note-form" autocomplete="off">
+      <input id="noteTitle" type="text" maxlength="120" placeholder="Judul catatan" aria-label="Judul catatan" required>
+      <textarea id="noteBody" maxlength="8000" rows="3" placeholder="Isi catatan (opsional)" aria-label="Isi catatan"></textarea>
+      <button class="pri" type="submit">Tambah</button>
+    </form>
+    <div id="noteList"></div>
+  </div>
+</aside>
 <input id="file" type="file" accept="audio/*" multiple hidden>
 <audio id="au" preload="auto"></audio>
 
@@ -102,6 +164,8 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 const PEN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+const PIN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 4.5V10l-2 3h10l-2-3V4.5"/><path d="M8 4.5h8"/></svg>';
+const CHEV='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
 /* ---------- penyimpanan (IndexedDB) ---------- */
 let db, songs=[], lists=[];
@@ -281,6 +345,113 @@ view.addEventListener('click',async e=>{
 $('#file').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
+
+/* ---------- catatan (teks di localStorage, terpisah dari IndexedDB lagu) ---------- */
+let notes=[], openNote=null;
+const NOTES_KEY='lagu-lokal-notes';
+function loadNotes(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(NOTES_KEY)||'[]');
+    notes=Array.isArray(raw)?raw.filter(n=>n&&n.id&&typeof n.title==='string').map(n=>({
+      id:String(n.id),title:String(n.title),body:typeof n.body==='string'?n.body:'',
+      pinned:!!n.pinned,created:Number(n.created)||Number(n.updated)||Date.now(),updated:Number(n.updated)||Number(n.created)||Date.now()
+    })):[];
+  }catch(err){notes=[]}
+}
+function saveNotes(){
+  try{localStorage.setItem(NOTES_KEY,JSON.stringify(notes))}
+  catch(err){say('Catatan tidak tersimpan. Penyimpanan browser penuh atau diblokir.')}
+}
+const sortedNotes=()=>notes.slice().sort((a,b)=>(Number(!!b.pinned)-Number(!!a.pinned))||((b.updated||0)-(a.updated||0)));
+function renderNotes(){
+  const items=sortedNotes();
+  $('#noteCount').textContent=items.length?'('+items.length+')':'';
+  const list=$('#noteList');
+  if(!items.length){list.innerHTML='<div class="empty">Belum ada catatan. Tulis judul di atas, lalu tekan Tambah.</div>';return}
+  list.innerHTML=items.map(n=>{
+    const open=openNote===n.id;
+    const pinLabel=n.pinned?'Lepas sematan':'Sematkan';
+    return `<article class="note${n.pinned?' pinned':''}${open?' open':''}">
+      <div class="note-top">
+        <button type="button" class="note-title" data-a="togglen" data-id="${esc(n.id)}" aria-expanded="${open?'true':'false'}">
+          ${CHEV}<span class="pinmark" aria-hidden="true">${PIN}</span><span class="ttl">${esc(n.title)}</span>
+        </button>
+        <div class="note-acts">
+          <button type="button" class="${n.pinned?'on':''}" data-a="pin" data-id="${esc(n.id)}" aria-pressed="${n.pinned?'true':'false'}" title="${pinLabel}" aria-label="${pinLabel}">${PIN}</button>
+          <button type="button" data-a="editn" data-id="${esc(n.id)}" title="Ubah" aria-label="Ubah catatan">${PEN}</button>
+          <button type="button" data-a="deln" data-id="${esc(n.id)}" title="Hapus" aria-label="Hapus catatan">✕</button>
+        </div>
+      </div>
+      <div class="note-fold"><div class="note-body"${open?'':' aria-hidden="true"'}><p>${n.body?esc(n.body):'<span class="muted">Catatan ini belum punya isi.</span>'}</p></div></div>
+    </article>`;
+  }).join('');
+}
+function setNotes(open){
+  const panel=$('#notesPanel');
+  $('#notesScrim').classList.toggle('open',open);
+  panel.classList.toggle('open',open);
+  panel.inert=!open;
+  panel.setAttribute('aria-hidden',open?'false':'true');
+  $('#bNotes').setAttribute('aria-expanded',open?'true':'false');
+  document.body.classList.toggle('notes-open',open);
+  if(open){renderNotes();$('#noteTitle').focus()}
+  else $('#bNotes').focus();
+}
+function editNote(id){
+  const n=notes.find(x=>x.id===id); if(!n) return;
+  const d=$('#dlg');
+  d.classList.add('wide');
+  d.innerHTML=`<strong>Ubah catatan</strong>
+    <label for="nt">Judul</label><input id="nt" type="text" value="${esc(n.title)}" maxlength="120" aria-label="Judul catatan">
+    <label for="nb">Isi</label><textarea id="nb" maxlength="8000" aria-label="Isi catatan">${esc(n.body)}</textarea>
+    <div class="two"><button type="button" data-x="no">Batal</button><button type="button" class="pri" data-x="ok">Simpan</button></div>`;
+  const done=()=>{d.classList.remove('wide');d.close();renderNotes()};
+  d.onclick=ev=>{
+    const x=ev.target.closest('button'); if(!x) return;
+    if(x.dataset.x==='ok'){
+      const title=$('#nt').value.trim();
+      if(!title){say('Judul catatan wajib diisi.');return}
+      n.title=title; n.body=$('#nb').value.trim(); n.updated=Date.now();
+      saveNotes(); say('Catatan diperbarui.');
+    }
+    done();
+  };
+  d.addEventListener('close',()=>d.classList.remove('wide'),{once:true});
+  d.showModal();
+  const nt=$('#nt'); nt.focus(); nt.select();
+  nt.onkeydown=ev=>{if(ev.key==='Enter')d.querySelector('[data-x=ok]').click()};
+}
+$('#bNotes').onclick=()=>setNotes(!$('#notesPanel').classList.contains('open'));
+$('#notesClose').onclick=()=>setNotes(false);
+$('#notesScrim').onclick=()=>setNotes(false);
+$('#noteForm').onsubmit=e=>{
+  e.preventDefault();
+  const title=$('#noteTitle').value.trim();
+  const body=$('#noteBody').value.trim();
+  if(!title){say('Judul catatan wajib diisi.');return}
+  notes.push({id:uid(),title,body,pinned:false,created:Date.now(),updated:Date.now()});
+  saveNotes();
+  e.target.reset();
+  openNote=null;
+  renderNotes();
+  say('Catatan disimpan.');
+};
+$('#noteList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b) return;
+  const id=b.dataset.id, a=b.dataset.a, n=notes.find(x=>x.id===id);
+  if(a==='togglen'){openNote=openNote===id?null:id;renderNotes()}
+  if(a==='pin'&&n){n.pinned=!n.pinned;n.updated=Date.now();saveNotes();renderNotes()}
+  if(a==='editn') editNote(id);
+  if(a==='deln'&&n&&confirm('Hapus catatan "'+n.title+'"? Catatan yang dihapus tidak bisa dikembalikan.')){
+    notes=notes.filter(x=>x.id!==id);
+    if(openNote===id) openNote=null;
+    saveNotes(); renderNotes(); say('Catatan dihapus.');
+  }
+});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#notesPanel').classList.contains('open')&&!$('#dlg').open) setNotes(false);
+});
+loadNotes();
 
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
